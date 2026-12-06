@@ -1,0 +1,31 @@
+{
+  "name": "whatsapp-ai-screening-agent",
+  "version": "0.1.0",
+  "description": "Claude-powered WhatsApp agent that screens job candidates over Twilio, with SQLite state and an admin API.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ravi Raj Ladha (https://attentionisallyouneed.in/)",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "tsx watch --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/index.ts",
+    "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env dist/src/index.js",
+    "build": "tsc -p tsconfig.json",
+    "simulate": "tsx --disable-warning=ExperimentalWarning --env-file-if-exists=.env scripts/simulate.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@fastify/formbody": "^9.0.2",
+    "fastify": "^5.12.8",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

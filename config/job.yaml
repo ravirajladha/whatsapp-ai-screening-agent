@@ -1,0 +1,52 @@
+# Job screening config. Edit this file (or point JOB_CONFIG at another one)
+# to screen for a different role. No code changes needed.
+company: Acme Analytics (example)
+role: Junior Backend Engineer (Python / Node.js)
+location: Bengaluru, India (hybrid, 3 days in office)
+agent_name: Asha
+
+# Questions the agent must get answered, asked one at a time.
+# `id` becomes a field in the structured result, `type` is number | string | boolean.
+questions:
+  - id: years_experience
+    type: number
+    ask: How many years of professional software development experience do you have?
+  - id: primary_stack
+    type: string
+    ask: Which languages and frameworks have you used most in the last two years?
+  - id: notice_period_days
+    type: number
+    ask: What is your notice period, in days? (0 if you can join immediately)
+  - id: expected_salary_lpa
+    type: number
+    ask: What is your expected annual salary, in lakhs per annum (LPA)?
+  - id: current_city
+    type: string
+    ask: Which city are you currently based in?
+  - id: open_to_hybrid_bengaluru
+    type: boolean
+    ask: Are you okay working hybrid from our Bengaluru office three days a week?
+
+# Hard rules checked in code after the agent records the result.
+# Any failed rule forces passed=false, whatever the model decided.
+# ops: gte, lte, eq, in
+knockouts:
+  - field: years_experience
+    op: gte
+    value: 1
+    reason: Needs at least 1 year of professional experience
+  - field: notice_period_days
+    op: lte
+    value: 60
+    reason: Notice period must be 60 days or less
+  - field: expected_salary_lpa
+    op: lte
+    value: 18
+    reason: Expected salary is above the budget for this role
+  - field: open_to_hybrid_bengaluru
+    op: eq
+    value: true
+    reason: Must be able to work hybrid from Bengaluru
+
+# Minimum score (0-100) for a pass, on top of the knockout rules.
+pass_score: 60
